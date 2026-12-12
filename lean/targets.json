@@ -24,6 +24,30 @@
           "value": "这两条不等式断言，在各自的负实参数范围内，每一项的平方减去其相邻两项的乘积所得的差都严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Each inequality includes its upper endpoint and the first positive index. At that index the immediate preceding term is given by the zero branch.",
+        "correspondence": {
+          "conclusion": "In each clause the square of the current term is strictly larger than the product of its immediate neighbors, with the two clauses joined by conjunction.",
+          "correspondence": "A positive source index is represented by a natural number at least one. The recursive branch uses its predecessor, so its successor and previous term agree with the printed indices.",
+          "definitions": "The Lean definitions give the published zero and first terms, and express the quadratic and cubic recurrences as quotients by their positive leading factors.",
+          "hypotheses": "Each inequality applies at every positive integer index. The real argument is at most negative one in the first clause and at most negative one eighth in the second.",
+          "reviewer": "site-review-Ai7bOrancYuFJBM5ilNh4LQK_3pe9QNsK6K11WGW6Xo",
+          "scope": "The target covers both lowercase inequalities stated together by Sun. The adjoining paragraph describes earlier inequalities for the uppercase sequences and attributes their solution to Mao and Xiao.",
+          "source_statement": "Sun’s Conjecture Five point Two on page thirty-seven asks for two strict inequalities for the lowercase sequences defined at the start of page three."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both sequences locally. The submitted proof can use the two fixed Trureturing declarations after identifying their sequences with the frozen definitions.",
+        "domains": "Both sequences are real-valued and defined for all real arguments. The conjecture indexes them by positive integers on the respective closed real half-lines.",
+        "evidence": {
+          "audit_sha256": "ca2ea6094562fa90134c4b584c73607d89ee7d4ae3c714c16c39a1896e605ccc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7526ad43ae9451a0dae662431bf3ef6c851d21bfae18bac4401963db6a3f637b"
+        },
+        "nonvacuity": "The positive index one together with each closed endpoint gives an admissible pair of arguments for the corresponding clause.",
+        "preparer": "site-publication-1d0463de834b50892d924e913a3c5daf02a1312e",
+        "reviewer": "site-review-Ai7bOrancYuFJBM5ilNh4LQK_3pe9QNsK6K11WGW6Xo",
+        "source_sha256": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7",
+        "target_digest": "562ff37766e046bf23aaa846a2c449f492d21ff2067731fd79dd71e477500923"
+      },
       "source": {
         "authors": [
           "Zhi-Hong Sun"
@@ -34,7 +58,7 @@
         "revision": "1d0463de834b50892d924e913a3c5daf02a1312e",
         "sha256": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "562ff37766e046bf23aaa846a2c449f492d21ff2067731fd79dd71e477500923"
     }
   }
