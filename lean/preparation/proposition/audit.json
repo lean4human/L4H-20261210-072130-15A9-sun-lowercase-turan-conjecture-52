@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is defined and can enter the neighboring product at index one. Index one is initialized directly in each sequence.",
+      "clause": "initial-values",
+      "conclusion": "Both Lean definitions supply precisely the four initial values printed in the opening paragraph on page three.",
+      "definitions": "Both zero terms equal one. The first g term is the argument plus one divided by two as a whole, and the first v term equals the argument.",
+      "dependencies": "The initial values are the first two branches of the two real-valued definitions in the frozen Lean file.",
+      "hypotheses": "The definitions accept any real argument, including both closed half-lines used by the conjecture.",
+      "nonvacuity": "Every real number can be used as an argument and both initial indices exist in the natural-number domain.",
+      "quantifiers": "The initial data are given for each real argument, with a separate value for each of the two sequences at each of the first two indices.",
+      "scope_and_credit": "The initial values are due to Zhi-Hong Sun in Section One. Their formalization is used by the two lowercase inequalities together.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed recurrence index the earlier term is the zero term and the next term is the term at index two.",
+      "clause": "g-recurrence",
+      "conclusion": "The target subtracts the square of the current index times the preceding term, then divides by the square of the next index.",
+      "definitions": "The coefficient of the current term is twice the product of the current and next indices plus half the argument increased by one.",
+      "dependencies": "The next term depends on the two preceding terms of the same lowercase sequence. The Lean branch uses a zero-based predecessor index.",
+      "hypotheses": "The positive recurrence index makes the square of the next index nonzero and permits the target to divide by it.",
+      "nonvacuity": "Every positive recurrence index has a predecessor, and division by the square of its successor is defined over the reals.",
+      "quantifiers": "The recurrence applies at every positive integer index and defines the next term for each real argument.",
+      "scope_and_credit": "The defining equation is Sun’s lowercase g recurrence on page three and agrees with the sequence used by the fixed Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed recurrence index the earlier term is the zero term and the cubic denominator is the cube of two.",
+      "clause": "v-recurrence",
+      "conclusion": "The target subtracts the cube of the current index times the preceding term, then divides by the cube of the next index.",
+      "definitions": "The coefficient of the current term is twice the current index plus one, multiplied by the product of the current and next indices increased by the argument.",
+      "dependencies": "The next term depends on the two preceding terms of the same lowercase sequence. The target increments the predecessor index to write the current index.",
+      "hypotheses": "The positive recurrence index makes the cube of the next index nonzero and permits the target to divide by it.",
+      "nonvacuity": "Every real argument gives two initial values and a defined recurrence step at each positive index.",
+      "quantifiers": "The recurrence applies at every positive integer index and defines the next term for each real argument.",
+      "scope_and_credit": "The defining equation is Sun’s lowercase v recurrence on page three and agrees with the sequence used by the fixed Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument equal to negative one is included. The index equal to one compares the square of the first term with the product of the two adjacent terms.",
+      "clause": "g-turan",
+      "conclusion": "The square of the current term strictly exceeds the product of the preceding and following terms.",
+      "definitions": "The clause uses the lowercase g sequence with the initial terms and the quadratic recurrence from page three.",
+      "dependencies": "The statement uses the frozen lowercase g definition and real multiplication, squaring and strict order. The source target assumes no upstream proof.",
+      "hypotheses": "The index must be at least one and the argument must be at most negative one. The hypotheses impose no further restrictions.",
+      "nonvacuity": "The index one and argument negative one satisfy the hypotheses, and both adjacent terms are defined there.",
+      "quantifiers": "All positive integer indices and all real arguments at most negative one are universally quantified, with each index and argument chosen independently.",
+      "scope_and_credit": "Sun gives this as the first clause of Conjecture Five point Two. The fixed Trureturing g theorem proves the entire clause in the stated direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument equal to negative one eighth is included. At index one both neighbors exist, including the zero term.",
+      "clause": "v-turan",
+      "conclusion": "The square of the current term strictly exceeds the product of the following and preceding terms in the order used by Sun.",
+      "definitions": "The clause uses the lowercase v sequence with the initial terms and the cubic recurrence from page three.",
+      "dependencies": "The statement uses only the frozen lowercase v definition and real arithmetic and order. Commutativity aligns the fixed proof with the frozen factor order.",
+      "hypotheses": "The index must be at least one and the argument must be at most negative one eighth. The hypotheses impose no further restrictions.",
+      "nonvacuity": "The index one and argument negative one eighth satisfy the hypotheses and give defined real values for all three terms.",
+      "quantifiers": "All positive integer indices and all real arguments at most negative one eighth are universally quantified, with each index and argument chosen independently.",
+      "scope_and_credit": "Sun gives this as the second clause of Conjecture Five point Two. The fixed Trureturing v theorem proves the entire clause in the stated direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7526ad43ae9451a0dae662431bf3ef6c851d21bfae18bac4401963db6a3f637b",
+  "repository": "lean4human/L4H-20261210-072130-15A9-sun-lowercase-turan-conjecture-52",
+  "reviewer_operation": "site-review-Ai7bOrancYuFJBM5ilNh4LQK_3pe9QNsK6K11WGW6Xo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived versioned original identifies Zhi-Hong Sun as author and introduces this new conjecture immediately after distinguishing the earlier uppercase inequalities. Page three gives the four initial values and both recurrences. Page thirty-seven supplies the positive index, the real argument bounds and the two strict comparisons. The frozen target reproduces the four values, both recurrence steps and the conjunction of both complete closed-domain statements.",
+  "source_digest": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "g_0(x)=v_0(x)=1,\\qquad g_1(x)=\\frac{x+1}{2},\\qquad v_1(x)=x.",
+      "id": "initial-values",
+      "lean_fragment": "noncomputable def sunConjecture52G (x : ℝ) : ℕ → ℝ\n  | 0 => 1\n  | 1 => (x + 1) / 2\n  | n + 2 =>\n      ((2 * (n + 1) * (n + 2) + (x + 1) / 2) * sunConjecture52G x (n + 1) -\n        (n + 1) ^ 2 * sunConjecture52G x n) / (n + 2) ^ 2\n\nnoncomputable def sunConjecture52V (x : ℝ) : ℕ → ℝ\n  | 0 => 1\n  | 1 => x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(n+1)^2g_{n+1}(x)&=\\left(2n(n+1)+\\frac{x+1}{2}\\right)g_n(x)-n^2 g_{n-1}(x),\\\\",
+      "id": "g-recurrence",
+      "lean_fragment": "  | n + 2 =>\n      ((2 * (n + 1) * (n + 2) + (x + 1) / 2) * sunConjecture52G x (n + 1) -\n        (n + 1) ^ 2 * sunConjecture52G x n) / (n + 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(n+1)^3v_{n+1}(x)&=(2n+1)\\bigl(n(n+1)+x\\bigr)v_n(x)-n^3 v_{n-1}(x).",
+      "id": "v-recurrence",
+      "lean_fragment": "  | n + 2 =>\n      ((2 * (n + 1) + 1) * ((n + 1) * (n + 2) + x) * sunConjecture52V x (n + 1) -\n        (n + 1) ^ 3 * sunConjecture52V x n) / (n + 2) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g_n(x)^2>g_{n-1}(x)g_{n+1}(x) \\qquad\\text{for every real }x\\le -1,",
+      "id": "g-turan",
+      "lean_fragment": "  (∀ (n : ℕ), 1 ≤ n → ∀ x : ℝ, x ≤ -1 →\n    sunConjecture52G x n ^ 2 > sunConjecture52G x (n - 1) * sunConjecture52G x (n + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "v_n(x)^2>v_{n+1}(x)v_{n-1}(x) \\qquad\\text{for every real }x\\le -\\tfrac{1}{8} .",
+      "id": "v-turan",
+      "lean_fragment": "  (∀ (n : ℕ), 1 ≤ n → ∀ x : ℝ, x ≤ -(1 / 8 : ℝ) →\n    sunConjecture52V x n ^ 2 > sunConjecture52V x (n + 1) * sunConjecture52V x (n - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d0463de834b50892d924e913a3c5daf02a1312e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the exact recurrence and initial values for each sequence and requires both strict inequalities at every positive index, including the respective endpoints negative one and negative one eighth.",
+      "credit": "Zhi-Hong Sun proposed the two inequalities together in Conjecture Five point Two. Trureturing contributors proved both clauses in Lean at the cited revision.",
+      "motivation": "The conjecture asks whether the square of each term strictly exceeds the product of its neighbors on two closed ranges of real arguments for two Apéry-like sequences.",
+      "statement": "Let $g_n(x)$ and $v_n(x)$ be the sequences defined by the initial values and recurrences given in the assumptions. The conjecture asserts that for every integer $n\\ge 1$,\n$$\ng_n(x)^2>g_{n-1}(x)g_{n+1}(x) \\qquad\\text{for every real }x\\le -1,\n$$\nand\n$$\nv_n(x)^2>v_{n+1}(x)v_{n-1}(x) \\qquad\\text{for every real }x\\le -\\tfrac{1}{8} .\n$$",
+      "title": "Sun’s Conjecture 5.2 on strict Turán inequalities for the lowercase Apéry-like sequences"
+    },
+    "zh": {
+      "contribution": "形式化逐一保留两条序列的初值和递推，并要求两条严格不等式对每个正整数下标成立。两个参数范围分别包含负一和负八分之一这两个端点。",
+      "credit": "孙智宏在第五点二号猜想中一并提出这两条不等式。Trureturing 贡献者在所引修订中用 Lean 证明了两个分句。",
+      "motivation": "这项猜想考察两条阿佩里型序列在各自的实参数闭半轴上是否满足严格的图兰不等式，也就是每一项的平方是否严格大于相邻两项的乘积。",
+      "statement": "设 $g_n(x)$ 和 $v_n(x)$ 是由「假设」中的初值与递推式定义的序列。猜想断言，对每个整数 $n\\ge 1$，都有\n$$\ng_n(x)^2>g_{n-1}(x)g_{n+1}(x) \\qquad \\text{对所有满足 }x\\le -1\\text{ 的实数 }x,\n$$\n以及\n$$\nv_n(x)^2>v_{n+1}(x)v_{n-1}(x) \\qquad \\text{对所有满足 }x\\le -\\tfrac{1}{8}\\text{ 的实数 }x.\n$$",
+      "title": "孙智宏关于小写 Apéry 型序列严格 Turán 不等式的猜想 5.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072130-15A9-sun-lowercase-turan-conjecture-52",
+  "review_scope": {
+    "boundary_cases": "Each inequality includes its upper endpoint and the first positive index. At that index the immediate preceding term is given by the zero branch.",
+    "correspondence": {
+      "conclusion": "In each clause the square of the current term is strictly larger than the product of its immediate neighbors, with the two clauses joined by conjunction.",
+      "correspondence": "A positive source index is represented by a natural number at least one. The recursive branch uses its predecessor, so its successor and previous term agree with the printed indices.",
+      "definitions": "The Lean definitions give the published zero and first terms, and express the quadratic and cubic recurrences as quotients by their positive leading factors.",
+      "hypotheses": "Each inequality applies at every positive integer index. The real argument is at most negative one in the first clause and at most negative one eighth in the second.",
+      "reviewer": "site-review-Ai7bOrancYuFJBM5ilNh4LQK_3pe9QNsK6K11WGW6Xo",
+      "scope": "The target covers both lowercase inequalities stated together by Sun. The adjoining paragraph describes earlier inequalities for the uppercase sequences and attributes their solution to Mao and Xiao.",
+      "source_statement": "Sun’s Conjecture Five point Two on page thirty-seven asks for two strict inequalities for the lowercase sequences defined at the start of page three."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines both sequences locally. The submitted proof can use the two fixed Trureturing declarations after identifying their sequences with the frozen definitions.",
+    "domains": "Both sequences are real-valued and defined for all real arguments. The conjecture indexes them by positive integers on the respective closed real half-lines.",
+    "nonvacuity": "The positive index one together with each closed endpoint gives an admissible pair of arguments for the corresponding clause.",
+    "preparer": "site-publication-1d0463de834b50892d924e913a3c5daf02a1312e",
+    "reviewer": "site-review-Ai7bOrancYuFJBM5ilNh4LQK_3pe9QNsK6K11WGW6Xo",
+    "source_sha256": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7",
+    "target_digest": "562ff37766e046bf23aaa846a2c449f492d21ff2067731fd79dd71e477500923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Hong Sun"
+    ],
+    "locator": "arXiv:2608.13192v1, §5, Conjecture 5.2, p. 37.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Hong Sun posed both inequalities in Conjecture 5.2. TrureTuring proved both in Lean at the cited revision, with the original initial values and recurrences, all positive indices, and both closed real domains.",
+    "revision": "1d0463de834b50892d924e913a3c5daf02a1312e",
+    "sha256": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7"
+  },
+  "source_digest": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7",
+  "sources": {
+    "README.md": {
+      "sha256": "113ab76ba7f30b243ae3bcc8a3e2b539b514d869773bb0a523edde0d73ab9ac7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def sunConjecture52G (x : ℝ) : ℕ → ℝ\n  | 0 => 1\n  | 1 => (x + 1) / 2\n  | n + 2 =>\n      ((2 * (n + 1) * (n + 2) + (x + 1) / 2) * sunConjecture52G x (n + 1) -\n        (n + 1) ^ 2 * sunConjecture52G x n) / (n + 2) ^ 2\n\nnoncomputable def sunConjecture52V (x : ℝ) : ℕ → ℝ\n  | 0 => 1\n  | 1 => x\n  | n + 2 =>\n      ((2 * (n + 1) + 1) * ((n + 1) * (n + 2) + x) * sunConjecture52V x (n + 1) -\n        (n + 1) ^ 3 * sunConjecture52V x n) / (n + 2) ^ 3\n\ndef wishpool_target_prop : Prop :=\n  (∀ (n : ℕ), 1 ≤ n → ∀ x : ℝ, x ≤ -1 →\n    sunConjecture52G x n ^ 2 > sunConjecture52G x (n - 1) * sunConjecture52G x (n + 1)) ∧\n  (∀ (n : ℕ), 1 ≤ n → ∀ x : ℝ, x ≤ -(1 / 8 : ℝ) →\n    sunConjecture52V x n ^ 2 > sunConjecture52V x (n + 1) * sunConjecture52V x (n - 1))\n",
+    "state": "preparing",
+    "target_digest": "562ff37766e046bf23aaa846a2c449f492d21ff2067731fd79dd71e477500923"
+  },
+  "target_id": "proposition"
+}
